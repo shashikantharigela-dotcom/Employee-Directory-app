@@ -1,0 +1,28 @@
+{
+  "employees": [
+    {
+      "id": "1",
+      "name": "Shashikanth",
+      "email": "shashi@gmail.com",
+      "department": "HR",
+      "role": "HR Manager",
+      "salary": 72000
+    },
+    {
+      "id": "2",
+      "name": "Anu",
+      "email": "anu@gmail.com",
+      "department": "Finance",
+      "role": "Accountant",
+      "salary": 78000
+    },
+    {
+      "id": "3",
+      "name": "Kiran",
+      "email": "kirangmail.com",
+      "department": "It",
+      "role": "Developer",
+      "salary": 100000
+    }
+  ]
+}

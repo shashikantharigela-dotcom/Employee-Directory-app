@@ -1,0 +1,77 @@
+<div class="container">
+  <div class="card">
+
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="margin:0;">Employees</h2>
+    </div>
+
+    <div style="display:flex; gap:20px; margin:25px 0;">
+      <input
+        type="text"
+        placeholder="Search by name"
+        [(ngModel)]="searchTerm"
+      />
+
+      <input
+        type="text"
+        placeholder="Filter by department"
+        [(ngModel)]="departmentTerm"
+      />
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Role</th>
+          <th>Salary</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let emp of employees | employeeFilter: searchTerm : departmentTerm">
+
+          <td>{{ emp.name }}</td>
+          <td>{{ emp.email }}</td>
+
+          <td>
+            <app-department-badge
+              [label]="emp.department">
+            </app-department-badge>
+          </td>
+
+          <td>{{ emp.role }}</td>
+
+          <td>{{ emp.salary | currency }}</td>
+
+          <td>
+            <div style="display:flex; gap:10px;">
+              <button
+                [routerLink]="['/detail', emp.id]"
+                class="btn-neutral">
+                Detail
+              </button>
+
+              <button
+                [routerLink]="['/edit', emp.id]"
+                class="btn-neutral">
+                Edit
+              </button>
+
+              <button
+                (click)="onDelete(emp)"
+                class="btn-danger">
+                Delete
+              </button>
+            </div>
+          </td>
+
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>

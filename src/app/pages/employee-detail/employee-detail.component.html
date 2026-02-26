@@ -1,0 +1,23 @@
+<section class="page">
+  <div class="header">
+    <h1>Employee Detail</h1>
+    <a routerLink="/employees">Back to list</a>
+  </div>
+
+  @if (loading) {
+    <p class="state">Loading employee...</p>
+  } @else if (errorMessage) {
+    <p class="state error">{{ errorMessage }}</p>
+  } @else if (employee) {
+    <article class="card">
+      <h2>{{ employee.name }}</h2>
+      <p><strong>Email:</strong> {{ employee.email }}</p>
+      <p>
+        <strong>Department:</strong>
+        <app-department-badge [label]="employee.department" />
+      </p>
+      <p><strong>Role:</strong> {{ employee.role }}</p>
+      <p><strong>Salary:</strong> {{ employee.salary | currency }}</p>
+    </article>
+  }
+</section>

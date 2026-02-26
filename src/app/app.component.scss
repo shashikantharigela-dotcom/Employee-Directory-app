@@ -1,0 +1,38 @@
+:host {
+  min-height: 100vh;
+  display: block;
+  background: #f8fafc;
+  color: #111827;
+}
+
+.topbar {
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+  padding: 0.8rem 1rem;
+}
+
+nav {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0.8rem;
+}
+
+a {
+  text-decoration: none;
+  color: #1f2937;
+  font-weight: 600;
+  padding: 0.4rem 0.6rem;
+  border-radius: 7px;
+}
+
+a.active {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem;
+}
